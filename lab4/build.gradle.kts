@@ -5,6 +5,12 @@ plugins {
 group = "ua.kpi.comsys.vthreads"
 version = "1.0-SNAPSHOT"
 
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+}
+
 repositories {
     mavenCentral()
 }
