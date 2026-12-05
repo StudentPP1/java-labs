@@ -19,7 +19,7 @@ public class TravelProvider {
             Thread.currentThread().interrupt();
             throw new RuntimeException("Provider interrupted", e);
         }
-        if (ThreadLocalRandom.current().nextInt(100) <= 15) {
+        if (ThreadLocalRandom.current().nextInt(100) < 15) {
             throw new RuntimeException("Provider timeout");
         }
         int count = ThreadLocalRandom.current().nextInt(1, 6);

@@ -7,6 +7,7 @@
 | [lab1](lab1/) | Сучасні можливості Java та Data-Oriented Programming (система управління замовленнями) | Maven, JDK 25 |
 | [lab2](lab2/) | Gradle та Java Collections Framework (аналізатор логів серверів) | Gradle, JDK 21+ |
 | [lab3](lab3/) | Stream API та кастомний Gatherer (аналіз потоку транзакцій) | Gradle, JDK 25 |
+| [lab4](lab4/) | Віртуальні потоки та бенчмаркінг продуктивності (агрегатор тарифів авіаперельотів та готелів) | Gradle, JDK 25 |
 
 Детальний опис кожної роботи - у README відповідної папки.
 
@@ -24,4 +25,9 @@ cd lab2
 # lab3
 cd lab3
 ./gradlew test      # Windows: gradlew.bat test
+
+# lab4
+cd lab4
+./gradlew test      # Windows: gradlew.bat test
+./gradlew run       # бенчмарк, Windows: gradlew.bat run
 ```

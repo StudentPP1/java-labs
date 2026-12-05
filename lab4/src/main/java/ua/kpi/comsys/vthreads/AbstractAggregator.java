@@ -3,7 +3,7 @@ package ua.kpi.comsys.vthreads;
 import java.util.List;
 import java.util.UUID;
 
-public abstract class AbstractAggregator implements FlightHotelAggregator {
+public abstract class AbstractAggregator implements FlightHotelAggregator, AutoCloseable {
     protected final List<TravelProvider> providers;
 
     protected AbstractAggregator(List<TravelProvider> providers) {
@@ -20,4 +20,8 @@ public abstract class AbstractAggregator implements FlightHotelAggregator {
     }
 
     protected abstract List<TravelOffer> getDataFromProviders(SearchQuery query);
+
+    @Override
+    public void close() {
+    }
 }

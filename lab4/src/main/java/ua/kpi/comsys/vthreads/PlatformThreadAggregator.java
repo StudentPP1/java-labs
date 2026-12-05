@@ -7,7 +7,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 
-public class PlatformThreadAggregator extends AbstractAggregator implements AutoCloseable {
+public class PlatformThreadAggregator extends AbstractAggregator {
     private static final int POOL_SIZE = 10;
 
     private final ExecutorService executor = Executors.newFixedThreadPool(POOL_SIZE);
