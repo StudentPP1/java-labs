@@ -27,7 +27,7 @@ class CurrencyRiskProcessor(private val repository: JavaRateRepository) {
         requests
             .map { request ->
                 async(LoomDispatcher) {
-                    val rate = repository.findExchangeRate(request.sourceCurrency(), request.targetCurrency())
+                    val rate: BigDecimal = repository.findExchangeRate(request.sourceCurrency(), request.targetCurrency())
                         ?: fallbackRate
                     val baseAmount = request.amount().multiply(rate)
                     baseAmount.multiply(feeMultiplier)
@@ -36,12 +36,19 @@ class CurrencyRiskProcessor(private val repository: JavaRateRepository) {
             .awaitAll();
     }
 
+    @JvmOverloads
+    @Throws(IllegalArgumentException::class)
     fun convertBatchAsync(
         requests: List<ConversionRequest>,
         fallbackRate: BigDecimal = BigDecimal.ONE,
         clientTier: String = "STANDARD"
     ): CompletableFuture<List<BigDecimal>> = CoroutineScope(LoomDispatcher).future {
             processBatchConversions(requests, fallbackRate, clientTier)
+    }
+
+    companion object {
+        @JvmStatic
+        fun create(repository: JavaRateRepository): CurrencyRiskProcessor = CurrencyRiskProcessor(repository)
     }
 }
 
